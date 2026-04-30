@@ -1,10 +1,246 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>UTS_Muhammad_Faza_Fil_Kaunain</title>
-</head>
-<body>
-    <h1>Halo Bapak Agung 🙌</h1>
-    <p>Selamat datang di halaman utama project uts ku!</p>
-</body>
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Win7 Portfolio</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+
+  <body>
+    <div class="desktop">
+      <!-- ICONS -->
+      <div class="icons">
+        <div class="icon" ondblclick="openWindow('homeWindow')">
+          🖥️
+          <div>Home</div>
+        </div>
+
+        <div class="icon" ondblclick="openWindow('aboutWindow')">
+          📄
+          <div>About</div>
+        </div>
+
+        <div class="icon" ondblclick="openWindow('portfolioWindow')">
+          📁
+          <div>Portfolio</div>
+        </div>
+      </div>
+
+      <!-- HOME -->
+      <div id="homeWindow" class="window">
+        <div
+          class="title-bar"
+          onmousedown="startDrag(event, this.parentElement)"
+        >
+          <span>Home</span>
+          <div class="title-actions">
+            <button class="btn-min" onclick="minimizeWindow('homeWindow')">
+              —
+            </button>
+            <button class="btn-close" onclick="closeWindow('homeWindow')">
+              X
+            </button>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>Muhammad Faza</h2>
+          <p class="role">Data Science & Graphic Designer</p>
+          <p>Data Science + Design</p>
+          <p class="tagline">
+            I create data-driven visuals and creative design solutions.
+          </p>
+          <div class="home-actions">
+            <button onclick="openWindow('portfolioWindow')">
+              View Portfolio
+            </button>
+            <button onclick="openWindow('aboutWindow')">About Me</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <!-- <div id="aboutWindow" class="window">
+        <div
+          class="title-bar"
+          onmousedown="startDrag(event, this.parentElement)"
+        >
+          <span>Computer > Users > fil.archive</span>
+          <div class="title-actions">
+            <button class="btn-min" onclick="minimizeWindow('aboutWindow')">
+              —
+            </button>
+            <button class="btn-close" onclick="closeWindow('aboutWindow')">
+              X
+            </button>
+          </div>
+        </div>
+
+        TOOLBAR -->
+      <!-- <div class="explorer-toolbar">
+          <button>Organize</button>
+          <button>View</button>
+        </div> -->
+      <div id="aboutWindow" class="window">
+        <div
+          class="title-bar"
+          onmousedown="startDrag(event, this.parentElement)"
+        >
+          <span>About - fil.archive</span>
+          <div class="title-actions">
+            <button class="btn-min" onclick="minimizeWindow('aboutWindow')">
+              —
+            </button>
+            <button class="btn-close" onclick="closeWindow('aboutWindow')">
+              X
+            </button>
+          </div>
+        </div>
+
+        <!-- ADDRESS BAR -->
+        <div class="explorer-path">Computer > Users > fil.archive > About</div>
+
+        <!-- MAIN -->
+        <div class="explorer-container">
+          <!-- SIDEBAR -->
+          <div class="explorer-sidebar">
+            <div onclick="switchTab('profile')">📁 Profile</div>
+            <div onclick="switchTab('about')">📄 About</div>
+            <div onclick="switchTab('skills')">📊 Skills</div>
+            <div onclick="switchTab('experience')">💼 Experience</div>
+            <div onclick="switchTab('contact')">📞 Contact</div>
+          </div>
+
+          <!-- CONTENT -->
+          <div class="explorer-content">
+            <!-- PROFILE -->
+            <div id="profile" class="tab">
+              <img src="{% static 'img/profile.png' %}" class="profile-img" />
+              <h2>fil.archive</h2>
+              <p>Graphic Designer</p>
+              <p>Data Science Student</p>
+              <hr />
+              <p><b>Location:</b> Indonesia</p>
+              <p><b>Status:</b> Student</p>
+            </div>
+
+            <!-- ABOUT -->
+            <div id="about" class="tab" style="display: none">
+              <p>Halo, nama aku faza.</p>
+              <p>
+                Aku seorang graphic designer yang sedang berkuliah di bidang
+                data science. Tidak linear, tapi menarik karena menggabungkan
+                visual & logika.
+              </p>
+              <p>
+                Website ini adalah eksperimen pertamaku menggunakan
+                "vibecoding".
+              </p>
+              <p>Salam hangat dan teruslah tumbuh.</p>
+            </div>
+
+            <!-- SKILLS -->
+            <div id="skills" class="tab" style="display: none">
+              <div class="skill">
+                <span>Photoshop</span>
+                <div class="bar"><div style="width: 90%"></div></div>
+              </div>
+              <div class="skill">
+                <span>Illustrator</span>
+                <div class="bar"><div style="width: 80%"></div></div>
+              </div>
+              <div class="skill">
+                <span>After Effects</span>
+                <div class="bar"><div style="width: 70%"></div></div>
+              </div>
+              <div class="skill">
+                <span>Premiere Pro</span>
+                <div class="bar"><div style="width: 60%"></div></div>
+              </div>
+              <div class="skill">
+                <span>Figma</span>
+                <div class="bar"><div style="width: 20%"></div></div>
+              </div>
+            </div>
+
+            <!-- EXPERIENCE -->
+            <div id="experience" class="tab" style="display: none">
+              <h4>Education</h4>
+              <ul>
+                <li>S1 Data Science (On Going)</li>
+              </ul>
+
+              <h4>Experience</h4>
+              <ul>
+                <li>Freelance Graphic Design</li>
+                <li>Personal Portfolio Project</li>
+              </ul>
+            </div>
+
+            <!-- CONTACT -->
+            <div id="contact" class="tab" style="display: none">
+              <p>Email: faza@email.com</p>
+              <p>Instagram: @fil.archive</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PORTFOLIO -->
+      <div id="portfolioWindow" class="window">
+        <div
+          class="title-bar"
+          onmousedown="startDrag(event, this.parentElement)"
+        >
+          <span>Portfolio</span>
+          <div class="title-actions">
+            <button class="btn-min" onclick="minimizeWindow('portfolioWindow')">
+              —
+            </button>
+            <button class="btn-close" onclick="closeWindow('portfolioWindow')">
+              X
+            </button>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="grid">
+            <div class="item" onclick="showDetail('Project 1')">
+              📄
+              <p>Project 1</p>
+            </div>
+
+            <div class="item" onclick="showDetail('Project 2')">
+              📄
+              <p>Project 2</p>
+            </div>
+
+            <div class="item" onclick="showDetail('Project 3')">
+              📄
+              <p>Project 3</p>
+            </div>
+          </div>
+
+          <div id="detailBox">
+            <p>Click a project to see details</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TASKBAR -->
+      <div class="taskbar">
+        <div class="start-btn">Start</div>
+
+        <div id="taskItems" class="task-items"></div>
+
+        <div class="clock-box">
+          <div id="clock"></div>
+          <div id="date"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+  </body>
 </html>

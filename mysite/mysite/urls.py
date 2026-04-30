@@ -19,6 +19,6 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("", include('uts_muhammad_faza_fil_kaunain.urls')),
+    path('', include('uts_muhammad_faza_fil_kaunain.urls')),
     # path('uts_muhammad_faza_fil_kaunain/', include('uts_muhammad_faza_fil_kaunain.urls')),
 ]

@@ -1,10 +1,10 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 
-def home(request):
-    return HttpResponse("Hallo, ini project uts saya")
+# def index(request):
+#     return HttpResponse("Hallo, ini project uts saya")
 
-def home(request):
+def index(request):
     return render(request, 'index.html')
 
 
